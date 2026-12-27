@@ -389,4 +389,99 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.steps li').forEach(e=>io.observe(e));
 }
 </script>
+<style>
+#snd{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;z-index:40}
+#snd button{min-height:48px;padding:0 16px;font-size:16px;background:#fff;display:flex;align-items:center;gap:7px;box-shadow:0 4px 0 var(--ink),0 0 0 3px var(--ink)}
+#snd :focus-visible{outline-color:var(--yel)}
+#snd [aria-pressed=true]{background:var(--yel)}
+.eq{display:flex;gap:3px;height:22px;align-items:flex-end}.eq i{width:5px;height:22px;border-radius:3px;background:var(--pink);transform:scaleY(.2);transform-origin:50% 100%}
+#mute[aria-pressed=false] .eq{opacity:.3}
+.pow{position:fixed;left:0;top:0;z-index:60;pointer-events:none;font:400 clamp(30px,5vw,58px)/1 Modak,sans-serif;white-space:nowrap;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}
+#ttl i{cursor:pointer}
+@media(max-width:600px){#gana span{display:none}#snd button{padding:0 14px}footer{padding-bottom:84px}}
+</style>
+<div id="snd"><button id="gana" aria-pressed="false" aria-label="Gaana">♫<span>Gaana</span></button><button id="mute" aria-pressed="true" aria-label="Awaaz"><span class="eq"><i></i><i></i><i></i><i></i></span></button></div>
+<script>
+{
+// Saari awaazein yahin banti hain, koi audio file nahi
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,R=(a,b)=>a+Math.random()*(b-a);
+let C,out,an,on=true,hiss;try{on=localStorage.getItem('awaaz')!=='0'}catch(e){}
+const wake=()=>{if(!C){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;C=new A();out=C.createGain();out.gain.value=on?.55:0;an=C.createAnalyser();an.fftSize=64;const k=C.createDynamicsCompressor();out.connect(an);an.connect(k);k.connect(C.destination);
+  hiss=C.createBuffer(1,C.sampleRate,C.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ if(C.state!=='running')C.resume().catch(()=>{})};
+for(const e of['pointerdown','pointerup','keydown'])addEventListener(e,wake,true);
+const ok=()=>C&&C.state==='running'&&on;
+
+// Ek sur: f = frequency ke padaav, w = kab shuru
+const tone=(type,f,len,vol,w=0,filt,wob)=>{const t=(w>1e3?w-1e3:C.currentTime+w),o=C.createOscillator(),g=C.createGain();o.type=type;o.frequency.setValueAtTime(f[0],t);f.slice(1).forEach((x,i)=>o.frequency.exponentialRampToValueAtTime(x,t+len*(i+1)/(f.length-1)));
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.02,len/4));g.gain.setValueAtTime(vol,t+len*.5);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+ let n=o;if(filt){const b=C.createBiquadFilter();[b.type,b.frequency.value,b.Q.value]=filt;o.connect(b);n=b}
+ if(wob){const l=C.createOscillator(),a=C.createGain(),m=C.createGain();l.type=wob[2]||'sine';l.frequency.value=wob[0];a.gain.value=wob[1];m.gain.value=1-wob[1];l.connect(a);a.connect(m.gain);n.connect(m);n=m;l.start(t);l.stop(t+len)}
+ n.connect(g);g.connect(out);o.start(t);o.stop(t+len+.02)};
+const noise=(type,f,q,len,vol,w=0)=>{const t=(w>1e3?w-1e3:C.currentTime+w),s=C.createBufferSource(),b=C.createBiquadFilter(),g=C.createGain();s.buffer=hiss;b.type=type;b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(b);b.connect(g);g.connect(out);s.start(t,Math.random()*.5);s.stop(t+len)};
+const S={
+ pop:()=>tone('sine',[280,900],.09,.5),
+ whoosh:()=>{noise('bandpass',700,1,.3,.35);tone('sine',[300,1100],.35,.12)},
+ dunk:()=>{for(let i=0;i<5;i++)tone('sine',[R(220,420),R(700,1300)],.09,.35,i*.06);noise('lowpass',900,1,.3,.5)},
+ crunch:()=>{for(let i=0;i<9;i++)noise('highpass',R(1500,3800),2,R(.025,.06),R(.5,1),i*.055+R(0,.02));tone('sine',[260,110],.18,.4,.62)},
+ burp:()=>{tone('sawtooth',[85,125,95,60],.95,.95,0,['lowpass',520,5],[27,.45,'square']);noise('lowpass',400,1,.7,.25)},
+ tada:()=>[523,659,784,1047].forEach((f,i)=>tone('triangle',[f,f],i===3?.5:.13,.35,i*.1)),
+ bell:()=>{for(const w of[0,.32])for(let i=0;i<7;i++)tone('sine',[2350,2300],.09,.2,w+i*.035);tone('sine',[3520,3500],.7,.08,.5)},
+ moo:()=>{tone('sawtooth',[105,165,150,92],1.5,.8,0,['lowpass',620,6]);tone('sawtooth',[106,167,151,93],1.5,.3,0,['bandpass',1000,4])},
+ boing:()=>tone('triangle',[150,520,210,400,260],.5,.45),
+ blah:p=>{for(let i=0;i<9;i++)tone('sawtooth',[p*R(.85,1.2),p*R(.8,1.3)],R(.07,.12),.65,i*.115,['bandpass',R(500,1700),4])},
+ heat:v=>{if(v<4)return tone('sine',[300+v*170,430+v*230],.16,.35);tone('sawtooth',[420,980,1080,620],1,.45,0,['bandpass',1250,3],[9,.3]);noise('highpass',3500,1,1.1,.35)},
+ note:i=>{const f=261.6*2**([0,2,4,7,9][i%5]/12+(i/5|0));tone('triangle',[f,f],.4,.45);tone('sine',[f*4,f*4],.12,.12)}};
+const play=(k,a)=>{if(ok()){S[k](a);meter()}};
+
+// Comic wale shabd
+const pow=(txt,x,y,col='#ffc629',big=1)=>{if(calm)return;const d=document.createElement('div');d.className='pow';d.textContent=txt;d.style.color=col;($('pop').open?$('pop'):document.body).append(d);
+ const w=d.offsetWidth,h=d.offsetHeight,X=Math.max(20,Math.min(innerWidth-w-20,x-w/2)),Y=Math.max(8,y-h/2),r=R(-14,14),at=(s,q,u)=>`translate(${X}px,${Y+u}px) rotate(${q}deg) scale(${s})`;
+ d.animate([{transform:at(0,r-30,20)},{transform:at(1.35*big,r,0),offset:.18},{transform:at(big,r,0),offset:.3},{transform:at(big,r,-14),opacity:1,offset:.75},{transform:at(.7,r+8,-60),opacity:0}],{duration:1150,easing:'ease-out'}).onfinish=()=>d.remove()};
+const mid=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
+const seen=e=>{const b=e.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight};
+const pick=a=>a[Math.random()*a.length|0];
+
+// Sound button ki dandiyan awaaz pe naachti hain
+const bars=[...document.querySelectorAll('.eq i')];let till=0,loop=0;
+const draw=()=>{const d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);[1,3,6,11].forEach((b,i)=>bars[i].style.transform=`scaleY(${on?Math.max(.2,d[b]/255):.2})`);if(beat||performance.now()<till)loop=requestAnimationFrame(draw);else{loop=0;bars.forEach(b=>b.style.transform='')}};
+const meter=()=>{till=performance.now()+1800;if(!loop&&!calm)loop=requestAnimationFrame(draw)};
+
+// Gaana: dholak, tabla aur ek chhoti si dhun
+const dhun=[0,-1,4,5,7,-1,5,4,0,-1,4,7,9,7,5,-1,12,-1,9,7,5,-1,7,9,7,5,4,-1,2,4,0,-1];let beat=0,step=0,next=0;
+const tick=()=>{if(!ok())return;if(next<C.currentTime)next=C.currentTime+.05;while(next<C.currentTime+.15){const k=step%32,t=1e3+next,m=k%8;
+  if(m===0||m===3||m===6)tone('sine',[150,58],.22,m?.5:.85,t);
+  if(m===2||m===4||m===7)tone('triangle',[430,390],.09,.4,t);
+  noise('highpass',7000,1,.035,k%2?.1:.2,t);
+  if(dhun[k]>=0)tone('square',[392*2**(dhun[k]/12),392*2**(dhun[k]/12)],.16,.11,t,['lowpass',1700,1]);
+  if(k%4===0)setTimeout(thump,Math.max(0,(next-C.currentTime)*1000),k/4);next+=.135;step++}};
+const thump=k=>{if(!beat||calm)return;const s=document.querySelector('.stage svg');if(seen(s))s.animate([{transform:'none'},{transform:`translateY(-9px) rotate(${k%2?1.4:-1.4}deg)`},{transform:'none'}],{duration:420,easing:'ease-out'});
+ const n=document.createElement('div'),[x,y]=mid($('gana'));n.className='pow';n.textContent=k%2?'♪':'♫';n.style.color=k%2?'#ffc629':'#8fc93a';document.body.append(n);const z=R(-90,30);n.animate([{transform:`translate(${x-14}px,${y-40}px) scale(.4)`,opacity:1},{transform:`translate(${x+z}px,${y-220}px) rotate(${z/2}deg)`,opacity:0}],{duration:1500,easing:'ease-out'}).onfinish=()=>n.remove()};
+const gana=v=>{clearInterval(beat);beat=0;if(v){beat=setInterval(tick,40);meter()}$('gana').setAttribute('aria-pressed',!!v)};
+const sound=v=>{on=v;$('mute').setAttribute('aria-pressed',v);if(out)out.gain.setTargetAtTime(v?.55:0,C.currentTime,.02);try{localStorage.setItem('awaaz',v?'1':'0')}catch(e){}};
+sound(on);
+$('gana').addEventListener('click',()=>{const v=!beat;if(v)sound(true);gana(v)});
+$('mute').addEventListener('click',()=>{sound(!on);if(!on)gana(false)});
+document.addEventListener('visibilitychange',()=>{if(C)document.hidden?C.suspend():C.resume().catch(()=>{})});
+
+// Page mein jo hota hai, uski awaaz
+const watch=(e,o,f)=>new MutationObserver(f).observe(e,o),vis=(e,f)=>watch(e,{attributes:true,attributeFilter:['visibility']},()=>e.getAttribute('visibility')==='visible'&&f());
+vis($('fly'),()=>play('whoosh'));
+vis($('wet'),()=>{play('dunk');const[x,y]=mid($('wet'));if(seen($('eater')))pow(pick(['Dubuk!','Chhapaak!','Glug!']),x,y-50,'#8fc93a',.8)});
+let was=+$('n').textContent;
+watch($('n'),{childList:true},()=>{const n=+$('n').textContent;if(n<=was)return;was=n;play('crunch');const[x,y]=mid($('jaw')),v=seen($('eater'));if(v)pow(pick(['Kurrrum!','Karaak!','Crunch!','Khachak!']),x,y-90);
+ if(n%6===0)setTimeout(()=>{play('burp');if(v)pow('Buuurrrp!',x,y,'#8fc93a',1.3)},800)});
+watch($('cow'),{attributes:true,attributeFilter:['class']},()=>{play('moo');const[x,y]=mid($('cow'));pow('Mooooo!',x-40,y-10,'#fff')});
+watch($('pop'),{attributes:true,attributeFilter:['open']},()=>$('pop').open&&setTimeout(play,60,'tada'));
+let lv=$('t').value;$('t').addEventListener('input',()=>{if(lv===$('t').value)return;lv=$('t').value;play('heat',+lv);const[x,y]=mid($('tface'));if(lv>2)pow(lv>3?'Aaaaaah!':'Sssss!',x,y-60,lv>3?'#ff5a1f':'#ffc629',lv>3?1.3:1)});
+document.addEventListener('click',e=>{const s=e.target.closest('summary'),b=e.target.closest('button');if(s)return play('boing');if(!b||b.id==='mute'||b.id==='gana')return;
+ if(b.parentNode.className==='ppl'){const i=[...b.parentNode.children].indexOf(b);play('blah',[150,290,120,95,220][i]);const[x,y]=mid(b);return pow(pick(['Bla bla!','Arre!','Suno!','Bhaiyaaa!']),x,y-40,'#fff',.7)}
+ if(b.dataset.q)return play('note',b.dataset.q.endsWith('-1')?1:6);
+ if(b.dataset.pop==='done'||b.dataset.pop==='map')return play('bell');play('pop')});
+const L=[...document.querySelectorAll('#ttl i')];
+const hit=e=>{const i=L.indexOf(e.target);if(i<0)return;play('note',i);if(!calm)e.target.animate([{transform:'none'},{transform:'translateY(-.35em) scale(1.25,.85) rotate(9deg)',color:'#fff'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'})};
+$('ttl').addEventListener('pointerover',e=>e.pointerType==='mouse'&&hit(e));$('ttl').addEventListener('pointerdown',hit);
+new IntersectionObserver(a=>a[0].isIntersecting&&play('bell'),{threshold:.6}).observe(document.querySelector('.road'));
+}
+</script>
 </body></html>
