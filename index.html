@@ -399,8 +399,16 @@ document.querySelectorAll('.steps li').forEach(e=>io.observe(e));
 .pow{position:fixed;left:0;top:0;z-index:60;pointer-events:none;font:400 clamp(30px,5vw,58px)/1 Modak,sans-serif;white-space:nowrap;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}
 #ttl i{cursor:pointer}
 @media(max-width:600px){#gana span{display:none}#snd button{padding:0 14px}footer{padding-bottom:84px}}
+#say{transform-origin:100% 100%}
+button,summary,#ttl,#cow,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html:has(dialog[open]){overflow:hidden}dialog{overscroll-behavior:contain}
+#tip{position:absolute;right:0;bottom:62px;width:max-content;background:var(--ink);color:#fff;font-weight:600;font-size:15px;padding:8px 14px;border-radius:14px;animation:bob .7s infinite alternate ease-in-out;pointer-events:none}
+@media(hover:none){button:hover:not(:active){transform:none}}
+@media(max-width:760px){.rays{width:1300px;height:1300px;margin:-650px}nav{flex-wrap:nowrap;gap:0 18px;overflow-x:auto;scrollbar-width:none;padding-block:6px}nav a{flex:none;font-size:15px}dialog{padding:20px 18px 22px}.row{padding:6px 0}.tot{margin:12px 0}#snd{bottom:calc(12px + env(safe-area-inset-bottom));right:12px;align-items:center}#tip{position:static;font-size:14px}}
+@media(max-width:760px) and (min-height:501px){.hero{grid-template-columns:auto minmax(0,1fr);gap:0 16px;padding:8px 0 56px}.hero>div:first-child{display:contents}h1,.stage,.hero p{grid-column:1/-1}h1{margin-bottom:12px}.stage svg{min-height:0}.stage{order:1;padding-bottom:22px;position:relative}.stage::before{content:"";position:absolute;inset:calc(100% - 50px) -50vw auto;height:600px;background:var(--ink);z-index:-1}#top::after{display:none}#feed{order:2}.cnt{order:3;margin:0;gap:10px;font-size:15px;line-height:1.35;min-height:62px}.cnt .big{font-size:48px}.hero>div>p:not(#say){order:4;margin:16px 0 0;max-width:none;padding-right:120px;font-size:17px}}
+@media(max-height:500px) and (orientation:landscape){nav{padding-block:0}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 24px;padding-top:0}.hero>div:first-child{padding-bottom:40px}h1{font-size:clamp(38px,6.4vw,56px);margin-bottom:10px}.hero p{font-size:16px;margin-bottom:12px}#say{margin-bottom:8px;padding:6px 14px;font-size:16px}.cnt{margin-top:12px;font-size:15px}.cnt .big{font-size:40px}.stage{padding-bottom:42px}.stage svg{max-height:calc(100svh - 128px);min-height:180px}#top::after{height:76px}dialog{width:min(640px,calc(100% - 28px))}}
 </style>
-<div id="snd"><button id="gana" aria-pressed="false" aria-label="Gaana">♫<span>Gaana</span></button><button id="mute" aria-pressed="true" aria-label="Awaaz"><span class="eq"><i></i><i></i><i></i><i></i></span></button></div>
+<div id="snd"><span id="tip">Tap karo, sangeet shuru!</span><button id="gana" aria-pressed="false" aria-label="Gaana">♫<span>Gaana</span></button><button id="mute" aria-pressed="true" aria-label="Awaaz"><span class="eq"><i></i><i></i><i></i><i></i></span></button></div>
 <script>
 {
 // Saari awaazein yahin banti hain, koi audio file nahi
@@ -409,7 +417,7 @@ let C,out,an,on=true,hiss;try{on=localStorage.getItem('awaaz')!=='0'}catch(e){}
 const wake=()=>{if(!C){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;C=new A();out=C.createGain();out.gain.value=on?.55:0;an=C.createAnalyser();an.fftSize=64;const k=C.createDynamicsCompressor();out.connect(an);an.connect(k);k.connect(C.destination);
   hiss=C.createBuffer(1,C.sampleRate,C.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
  if(C.state!=='running')C.resume().catch(()=>{})};
-for(const e of['pointerdown','pointerup','keydown'])addEventListener(e,wake,true);
+for(const e of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(e,wake,true);
 const ok=()=>C&&C.state==='running'&&on;
 
 // Ek sur: f = frequency ke padaav, w = kab shuru
@@ -423,7 +431,7 @@ const S={
  pop:()=>tone('sine',[280,900],.09,.5),
  whoosh:()=>{noise('bandpass',700,1,.3,.35);tone('sine',[300,1100],.35,.12)},
  dunk:()=>{for(let i=0;i<5;i++)tone('sine',[R(220,420),R(700,1300)],.09,.35,i*.06);noise('lowpass',900,1,.3,.5)},
- crunch:()=>{for(let i=0;i<9;i++)noise('highpass',R(1500,3800),2,R(.025,.06),R(.5,1),i*.055+R(0,.02));tone('sine',[260,110],.18,.4,.62)},
+ crunch:()=>{for(let i=0;i<4;i++)noise('bandpass',R(1300,2300),1.2,R(.03,.05),R(.3,.5),i*.028);for(let i=1;i<5;i++){const w=i*.22;noise('lowpass',R(600,900),2,.1,.26,w);noise('bandpass',R(420,620),4,.08,.3,w+.05);for(let j=0;j<3;j++)noise('bandpass',R(1500,2400),2,.025,.13/i,w+R(0,.07))}tone('sine',[300,130],.11,.2,1.16);tone('sine',[170,85],.12,.22,1.26)},
  burp:()=>{tone('sawtooth',[85,125,95,60],.95,.95,0,['lowpass',520,5],[27,.45,'square']);noise('lowpass',400,1,.7,.25)},
  tada:()=>[523,659,784,1047].forEach((f,i)=>tone('triangle',[f,f],i===3?.5:.13,.35,i*.1)),
  bell:()=>{for(const w of[0,.32])for(let i=0;i<7;i++)tone('sine',[2350,2300],.09,.2,w+i*.035);tone('sine',[3520,3500],.7,.08,.5)},
@@ -461,8 +469,15 @@ const gana=v=>{clearInterval(beat);beat=0;if(v){beat=setInterval(tick,40);meter(
 const sound=v=>{on=v;$('mute').setAttribute('aria-pressed',v);if(out)out.gain.setTargetAtTime(v?.55:0,C.currentTime,.02);try{localStorage.setItem('awaaz',v?'1':'0')}catch(e){}};
 sound(on);
 $('gana').addEventListener('click',()=>{const v=!beat;if(v)sound(true);gana(v)});
-$('mute').addEventListener('click',()=>{sound(!on);if(!on)gana(false)});
+$('mute').addEventListener('click',()=>{sound(!on);if(!on)gana(false);$('tip')?.remove()});
 document.addEventListener('visibilitychange',()=>{if(C)document.hidden?C.suspend():C.resume().catch(()=>{})});
+
+// Peeche halki ding-ding, jab tak page khula hai. Gaana chale toh chup
+const sur=[[0,7,12,16,19,16,12,7],[-3,4,9,12,16,12,9,4],[-7,0,5,9,12,9,5,0],[-5,2,7,11,14,11,7,2]];let ek=0,kab=0,soft;
+const ding=(m,t,v)=>{const f=392*2**(m/12);for(const[k,a,l]of[[1,1,1.7],[2,.22,.9],[4,.1,.3]]){const o=C.createOscillator(),g=C.createGain();o.frequency.value=f*k;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g);g.connect(soft);o.start(t);o.stop(t+l+.05)}};
+const dhun2=()=>{if(!ok()||beat)return;$('tip')?.remove();if(!soft){soft=C.createGain();soft.gain.value=.1;const e=C.createDelay(1),b=C.createGain();e.delayTime.value=.42;b.gain.value=.3;soft.connect(out);soft.connect(e);e.connect(b);b.connect(e);b.connect(out)}
+ if(kab<C.currentTime)kab=C.currentTime+.1;while(kab<C.currentTime+.5){const a=sur[(ek>>3)%4],i=ek%8;if(i===0||Math.random()<.85)ding(a[i],kab,i?R(.35,.55):.65);if(i===0)ding(a[0]-12,kab,.5);if(i===4&&Math.random()<.4)ding(a[4]+12,kab+.17,.22);if(!calm)setTimeout(b=>b.animate([{opacity:1},{opacity:.35},{opacity:1}],320),Math.max(0,(kab-C.currentTime)*1000),bars[i%4]);kab+=.34;ek++}};
+setInterval(dhun2,120);wake();if(!on)$('tip').remove();
 
 // Page mein jo hota hai, uski awaaz
 const watch=(e,o,f)=>new MutationObserver(f).observe(e,o),vis=(e,f)=>watch(e,{attributes:true,attributeFilter:['visibility']},()=>e.getAttribute('visibility')==='visible'&&f());
