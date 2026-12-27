@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sham Bhai Pani Puri</title>
+<meta name="description" content="Sham Bhai Pani Puri: ek plate, chhe puri, aur bahut saare bahane.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Modak&family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--pink:#d10f5c;--deep:#a30846;--yel:#ffc629;--ink:#3b0a1e;--mint:#0f4a2c;--pani:#8fc93a;--teal:#0fa3a3;--puri:#e39a35}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pink);color:#fff;font:17px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Modak,"Baloo 2",system-ui,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,64px)}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+section{padding-block:clamp(56px,8vw,104px)}
+button,.btn{font:800 18px/1 Mukta,sans-serif;min-height:52px;padding:0 26px;border:0;border-radius:99px;background:var(--yel);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+button.in{animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+button:hover{transform:translateY(-4px) rotate(-2deg) scale(1.05);box-shadow:0 9px 0 var(--ink)}
+@keyframes pop{0%{scale:0;rotate:-14deg}60%{scale:1.18;rotate:4deg}100%{scale:1;rotate:0deg}}
+.wave{position:absolute;left:0;top:-27px;height:28px;width:calc(100% + 120px);background:var(--c);-webkit-mask:var(--m) 0 0/120px 28px repeat-x;mask:var(--m) 0 0/120px 28px repeat-x;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 28'%3E%3Cpath d='M0 14Q30-10 60 14T120 14V28H0z'/%3E%3C/svg%3E");animation:wv 3.2s linear infinite;pointer-events:none}
+@keyframes wv{to{transform:translateX(-120px)}}
+.bit{position:fixed;left:0;top:0;pointer-events:none;z-index:50}
+section{position:relative;overflow-x:clip}
+button:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+svg{display:block;width:100%;overflow:visible}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding-block:14px}
+nav a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#top{padding:0;overflow:clip;background:var(--pink)}
+#top::after{content:"";position:absolute;inset:auto 0 0;height:92px;background:var(--ink)}#top>.w{position:relative;z-index:2}
+.rays{position:absolute;left:66%;top:52%;width:2200px;height:2200px;margin:-1100px;background:repeating-conic-gradient(#e2266f 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(#000 12%,transparent 62%);mask:radial-gradient(#000 12%,transparent 62%);animation:ray 60s linear infinite}@keyframes ray{to{transform:rotate(1turn)}}
+@media(max-width:760px){.rays{left:42%;top:78%}}h1 span{display:inline-block;white-space:nowrap}h1 i{display:inline-block;font-style:normal;animation:drop .9s cubic-bezier(.3,1.6,.5,1) backwards,hop 6s infinite;animation-delay:calc(var(--i)*55ms),calc(2s + var(--i)*70ms)}
+@keyframes drop{from{transform:translateY(-110vh) rotate(40deg)}}@keyframes hop{0%,9%,100%{translate:0 0;rotate:0deg}4%{translate:0 -.22em;rotate:-7deg}}
+.bob{animation:bob 1.8s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-7px)}}
+#awn path:nth-child(even){transform-box:fill-box;transform-origin:50% 0;animation:sway 1.5s ease-in-out infinite alternate}@keyframes sway{from{transform:scaleY(.8)}to{transform:scaleY(1.2)}}
+.lid{transform-box:fill-box;transform-origin:50% 0;animation:lid 4s infinite}@keyframes lid{0%,93%,100%{transform:scaleY(0)}95%,97%{transform:scaleY(1)}}
+#pile.hit use{animation:jig .4s}@keyframes jig{40%{transform:translateY(-12px)}}
+#cart.hit{animation:ct .35s}@keyframes ct{30%{transform:translateY(5px)}65%{transform:translateY(-4px)}}
+#eater.full{animation:jump .5s 3}@keyframes jump{50%{transform:translateY(-34px)}}
+#say.new{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}#n.new{animation:pop .45s}
+#feed{animation:nudge 4s 3s infinite}@keyframes nudge{0%,14%,100%{rotate:0deg;scale:1}3%,9%{rotate:-4deg;scale:1.08}6%,12%{rotate:4deg;scale:1.08}}
+h1{font-size:clamp(58px,7.6vw,108px);line-height:.88;margin-bottom:26px;color:var(--yel);text-shadow:0 .045em 0 var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:24px 48px;align-items:center;padding-top:18px}
+.hero p{max-width:34ch;font-size:20px;margin:0 0 24px}
+.cnt{display:flex;align-items:center;gap:14px;margin-top:26px;font-weight:600}
+.hero>div:first-child{padding-bottom:64px}.cnt .big{font:800 64px/1 Mukta,sans-serif;color:var(--yel);min-width:1.1ch}
+#say{margin:0 0 10px auto;width:fit-content;max-width:100%;background:#fff;color:var(--ink);font-weight:800;font-size:18px;line-height:1.3;padding:11px 18px;border-radius:20px;position:relative;z-index:2}
+#say::after{content:"";position:absolute;right:72px;bottom:-13px;border:7px solid transparent;border-top-color:#fff}
+.stage{padding-bottom:50px}.stage svg{max-height:calc(100vh - 180px);min-height:280px}
+.bulb{animation:b 1.6s infinite alternate}.bulb:nth-child(even){animation-delay:.8s}
+@keyframes b{to{fill:#fff6cf}from{fill:#ff9d1f}}
+.arm{transform-origin:290px 235px;animation:stir 1.8s ease-in-out infinite alternate}
+@keyframes stir{to{transform:rotate(7deg)}}
+.drip{animation:d 1.8s infinite ease-in}@keyframes d{0%{transform:none;opacity:1}80%,100%{transform:translateY(52px);opacity:0}}
+#jaw{transform-box:fill-box;transform-origin:50% 40%;transition:transform .16s;transform:scaleY(.3)}
+#eater.open #jaw{transform:none}
+#eater.chew #jaw{animation:c .22s 5 alternate}@keyframes c{from{transform:scale(.5,.12)}to{transform:scale(.8,.3)}}
+#eater.chew #head{animation:h .22s 5 alternate}@keyframes h{to{transform:translateY(5px)}}
+#cheeks{opacity:0;transition:opacity .15s}#eater.chew #cheeks{opacity:1}
+#belly{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+@media(max-width:760px){.hero>div:first-child{padding-bottom:0}.hero{grid-template-columns:minmax(0,1fr)}.hero p{font-size:18px}h1{font-size:clamp(54px,17.5vw,110px);margin-bottom:18px}.stage svg{max-height:none}}
+</style>
+<section id="top"><i class="rays"></i>
+<div class="w">
+<nav aria-label="Main"><a href="#niyam">Thele ke niyam</a><a href="#teekha">Teekha meter</a><a href="#menu">Menu</a><a href="#kahan">Thela kahan hai</a></nav>
+<div class="hero">
+<div>
+<h1 id="ttl" aria-label="Sham Bhai Pani Puri">Sham Bhai Pani Puri</h1>
+<p>Diet kal se. Aaj muh kholo, aankhein band karo, baaki bhaiya sambhal lenge.</p>
+<button id="feed">Bhaiya, ek aur!</button>
+<div class="cnt"><span class="big" id="n">0</span><span>puri andar.<br><span id="left">Ginti bhaiya ke paas hai.</span></span></div>
+</div>
+<div class="stage">
+<p id="say" aria-live="polite">Bas ek hi khaunga, pakka.</p>
+<svg viewBox="0 0 640 490" role="img" aria-label="Pani puri ka thela, bhaiya aur ek bhookha customer">
+<defs>
+<symbol id="puri" viewBox="-25 -25 50 50" overflow="visible"><circle r="21" fill="#e39a35"/><path d="M-21 0a21 21 0 0 0 42 0q-8 13-21 13t-21-13" fill="#b86f1c"/><ellipse cx="-6" cy="-9" rx="8" ry="5" fill="#ffd27d"/><circle cx="8" cy="-3" r="2.5" fill="#b86f1c"/><circle cx="1" cy="6" r="2" fill="#8f5212"/></symbol>
+<clipPath id="face"><circle cx="250" cy="146" r="54"/></clipPath>
+</defs>
+<g class="bob">
+<path d="M172 300q-4-92 52-98h52q56 6 52 98z" fill="#fff"/><path d="M212 214h76l10 86h-96z" fill="#0fa3a3"/><path d="M222 202q28 30 56 0" fill="none" stroke="#0fa3a3" stroke-width="7"/>
+<circle cx="250" cy="146" r="60" fill="#ffc629"/><circle cx="250" cy="146" r="54" fill="#fff"/>
+<g id="slot" fill="#a30846" font-family="Mukta,sans-serif" font-weight="800" text-anchor="middle"><circle cx="250" cy="146" r="47" fill="none" stroke="#a30846" stroke-width="3" stroke-dasharray="9 7"/><text x="250" y="139" font-size="19">Bhaiya</text><text x="250" y="162" font-size="19">ki photo</text></g>
+<image id="photo" x="196" y="92" width="108" height="108" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice"/>
+</g><g id="cart">
+<path d="M68 60v240M424 60v240" stroke="#3b0a1e" stroke-width="9"/>
+<g id="awn"></g><g id="bulbs"></g>
+<!-- counter goods -->
+<g id="pile"></g>
+<rect x="84" y="196" width="112" height="96" rx="6" fill="#fff" opacity=".22" stroke="#fff" stroke-width="4"/>
+<path d="M322 292q-26-46 8-66h50q34 20 8 66z" fill="#b5411f"/><path d="M318 262q37 14 74 0" stroke="#ffc629" stroke-width="6" fill="none"/><ellipse cx="355" cy="226" rx="31" ry="9" fill="#5b1a0b"/><ellipse cx="355" cy="227" rx="25" ry="6" fill="#8fc93a"/>
+<g class="arm"><path d="M296 232q34 12 52-26" stroke="#fff" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="350" cy="198" r="14" fill="#a8683c"/></g>
+<circle class="drip" cx="354" cy="212" r="5" fill="#8fc93a"/>
+<!-- cart -->
+<rect x="40" y="288" width="412" height="18" rx="5" fill="#ffc629"/><rect x="56" y="306" width="380" height="98" fill="#0fa3a3"/>
+<path d="M56 392h380v12H56z" fill="#3b0a1e"/>
+<text x="246" y="372" text-anchor="middle" font-family="Modak,sans-serif" font-size="52" fill="#fff" stroke="#3b0a1e" stroke-width="7" paint-order="stroke">गरम नहीं, करारी!</text>
+<g id="wheels"></g>
+</g>
+<g id="eater">
+<path id="belly" d="M480 470q-14-150 66-150t68 150z" fill="#ffc629"/><path d="M500 468h34M560 468h34" stroke="#3b0a1e" stroke-width="16" stroke-linecap="round"/>
+<g id="head"><path d="M526 300h40v34q-20 14-40 0z" fill="#8f5630"/><ellipse cx="546" cy="238" rx="66" ry="72" fill="#b87343"/><path d="M478 226q-6-74 68-74t68 74q-18-34-50-32-52 6-86 32" fill="#3b0a1e"/>
+<circle cx="522" cy="226" r="12" fill="#fff"/><circle cx="570" cy="226" r="12" fill="#fff"/><circle cx="517" cy="228" r="6" fill="#3b0a1e"/><circle cx="565" cy="228" r="6" fill="#3b0a1e"/><path d="M506 208q14-10 28-2M558 206q14-8 28 2" stroke="#3b0a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle class="lid" cx="522" cy="226" r="13" fill="#a5663a"/><circle class="lid" cx="570" cy="226" r="13" fill="#a5663a"/><g id="cheeks" fill="#d98d55"><circle cx="500" cy="264" r="22"/><circle cx="592" cy="264" r="22"/></g>
+<g id="jaw"><ellipse cx="546" cy="272" rx="27" ry="28" fill="#5b0a1e"/><path d="M526 285q20-14 40 0-6 15-20 15t-20-15" fill="#ff6d8d"/></g></g></g>
+<g id="fly" visibility="hidden"><use href="#puri" x="-25" y="-25" width="50" height="50"/><ellipse id="wet" cy="-13" rx="12" ry="5" fill="#8fc93a" visibility="hidden"/></g>
+</svg>
+</div></div></div>
+</section>
+
+<style>
+#niyam{background:var(--yel);color:var(--ink)}
+#niyam ul{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0}
+#niyam li{display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr);gap:8px 28px;align-items:center;padding-block:20px;border-top:3px solid var(--ink)}
+#niyam b{font:400 clamp(26px,3.6vw,42px)/1.05 Modak,sans-serif}
+#niyam li svg{width:68px}
+#niyam li.in svg{animation:rin 1.3s cubic-bezier(.2,.9,.3,1.15)}@keyframes rin{from{transform:translateX(-60vw) rotate(-900deg)}}#niyam li.in b{animation:slam .5s .55s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes slam{from{transform:scale(1.7) rotate(-4deg);opacity:0}}#niyam li:hover svg{animation:roll .7s ease-in-out}@keyframes roll{50%{transform:translateX(12px) rotate(180deg)}100%{transform:rotate(360deg)}}
+@media(max-width:700px){#niyam li{grid-template-columns:52px minmax(0,1fr)}#niyam li svg{width:52px;grid-row:span 2}}
+</style>
+<section id="niyam"><div class="wave" style="--c:var(--yel)"></div><div class="w"><h2>Thele ke niyam</h2>
+<ul>
+<li><svg viewBox="-25 -25 50 50"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg><b>Ek baar mein poori</b><span>Aadhi kaat ke khane walon ko hum pehchaante nahin. Shirt bhi aapki, daag bhi aapka.</span></li>
+<li><svg viewBox="-25 -25 50 50"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg><b>Reel baad mein, puri pehle</b><span>Camera set karne tak puri geeli ho jaati hai, aur bhaiya naaraz.</span></li>
+<li><svg viewBox="-25 -25 50 50"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg><b>"Bhaiya, thoda teekha" soch ke bolna</b><span>Bhaiya ka thoda aur aapka thoda, do alag cheezein hain.</span></li>
+<li><svg viewBox="-25 -25 50 50"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg><b>Sookhi puri maangna haq hai</b><span>Pet bhar gaya ho, tab bhi. Khaas kar tab.</span></li>
+</ul></div></section>
+
+<style>
+#teekha{background:var(--mint)}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 72px;align-items:center}
+.meter svg{max-width:430px;margin:auto}
+#lv{font-size:clamp(34px,4.6vw,54px);color:var(--pani);margin:32px 0 8px}
+#lt{font-size:20px;min-height:3.2em;margin:0 0 20px;max-width:38ch}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;margin:0;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:9px;background:linear-gradient(90deg,var(--pani),var(--yel),#ff3b1f)}
+input[type=range]::-moz-range-track{height:18px;border-radius:9px;background:linear-gradient(90deg,var(--pani),var(--yel),#ff3b1f)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd27d 0 18%,var(--puri) 20%);border:4px solid #fff}
+input[type=range]::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:var(--puri);border:4px solid #fff}
+.ends{display:flex;justify-content:space-between;font-weight:600}
+#skin{transition:fill .3s}#teekha{transition:background .5s}#teekha .wave{transition:background .5s}#teekha.fire{background:#5c0d0d}#teekha.fire .wave{background:#5c0d0d}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .35s infinite alternate ease-in-out}@keyframes fl{from{transform:scale(1,.75)}to{transform:scale(.88,1.2) skewX(5deg)}}#lv.new{animation:pop .45s}
+.st{opacity:0;transition:opacity .3s}.on{opacity:1}
+.puff{animation:pf 1s infinite ease-out}@keyframes pf{from{transform:none;opacity:1}to{transform:translate(var(--x),-46px) scale(1.7);opacity:0}}
+.puff,.tear,#tface{transform-box:fill-box;transform-origin:center}
+.tear{animation:tr .8s infinite ease-in}@keyframes tr{to{transform:translateY(70px);opacity:0}}
+.shake{animation:sh .12s infinite alternate}@keyframes sh{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+@media(max-width:760px){.meter{grid-template-columns:minmax(0,1fr)}.meter svg{max-width:250px;order:2}}
+</style>
+<section id="teekha"><div class="wave" style="--c:var(--mint)"></div><div class="w meter">
+<svg viewBox="0 0 300 300" aria-hidden="true">
+<g class="st" id="smoke" fill="#fff"><circle class="puff" style="--x:-30px" cx="26" cy="140" r="14"/><circle class="puff" style="--x:-14px;animation-delay:.5s" cx="30" cy="128" r="10"/><circle class="puff" style="--x:30px" cx="274" cy="140" r="14"/><circle class="puff" style="--x:14px;animation-delay:.5s" cx="270" cy="128" r="10"/></g>
+<g class="st" id="flames"></g><g id="tface"><circle cx="44" cy="158" r="20" fill="#8f5630"/><circle cx="256" cy="158" r="20" fill="#8f5630"/><ellipse id="skin" cx="150" cy="156" rx="108" ry="116" fill="#c98350"/>
+<path d="M42 140q-6-118 108-118t108 118q-28-52-78-52-84 4-138 52" fill="#1d0510"/>
+<path d="M92 206q58-34 116 0-22 6-58-6-36 12-58 6" fill="#1d0510"/>
+<g id="eyes"></g><path id="mth" fill="#5b0a1e" stroke="#5b0a1e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="st" id="tears" fill="#7fd6ff"><ellipse class="tear" cx="100" cy="172" rx="7" ry="11"/><ellipse class="tear" style="animation-delay:.35s" cx="200" cy="172" rx="7" ry="11"/></g></g>
+</svg>
+<div><h2>Kitna teekha chalega?</h2>
+<p class="big" id="lv" aria-live="polite"></p><p id="lt"></p>
+<input type="range" id="t" min="0" max="4" value="1" aria-label="Teekha level">
+<div class="ends"><span>Meetha</span><span>Hey Bhagwan</span></div></div>
+</div></section>
+
+<style>
+#menu{background:#fff;color:var(--ink)}
+#menu ul{list-style:none;margin:36px 0 18px;padding:0}
+#menu li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:baseline;padding-block:16px;border-bottom:4px dotted var(--puri)}
+#menu b,#menu .r{font:400 clamp(28px,4.4vw,52px)/1.1 Modak,sans-serif}
+#menu .r{color:var(--pink)}#menu li svg{position:absolute;width:34px;height:34px;bottom:-19px;left:calc(100% - 34px)}#menu li.in svg{animation:rl 1.7s cubic-bezier(.3,.6,.4,1) backwards;animation-delay:var(--d)}@keyframes rl{from{left:0;transform:rotate(-1440deg)}}#menu li.in .r{animation:pop .6s backwards;animation-delay:calc(var(--d) + 1.4s)}#menu small{font-size:17px;grid-column:1/-1}
+.note{font-size:15px;margin:0 0 26px}
+</style>
+<section id="menu"><div class="wave" style="--c:#fff"></div><div class="w"><h2>Aaj ka menu, kal ka bhi</h2>
+<ul id="ml"></ul><p class="note">Rate abhi sample hain. Asli rate bhaiya batayenge.</p>
+<button data-pop="order">Order karo</button></div></section>
+
+<style>
+#safar{background:#075e66}
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px;position:relative}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:94px;border-top:6px dotted var(--yel)}
+.steps li{position:relative}
+.steps svg{width:min(100%,190px);margin:auto}
+.steps b{display:block;font:400 clamp(28px,3vw,38px)/1.1 Modak,sans-serif;color:var(--yel);margin:18px 0 6px}
+.steps li.go{animation:pop .7s cubic-bezier(.3,1.7,.5,1) backwards;animation-delay:calc(var(--i)*.28s)}
+.th{animation:th 1.4s infinite ease-in-out}@keyframes th{0%,55%,100%{transform:translate(22px,-34px)}25%,35%{transform:none}}
+.al{animation:al 1.5s infinite ease-in}@keyframes al{0%{transform:translateY(-52px);opacity:0}15%{opacity:1}75%,100%{transform:none;opacity:1}}
+.dk{animation:dk 1.7s infinite ease-in-out}@keyframes dk{0%,100%{transform:translateY(-34px)}45%,60%{transform:translateY(20px)}}
+.gp{animation:gp 1.7s infinite ease-in}@keyframes gp{0%,10%{transform:translate(-62px,-30px)}50%,100%{transform:none;scale:.5}60%,100%{opacity:0}}
+.mu{transform-box:fill-box;transform-origin:center;animation:mm 1.7s infinite}@keyframes mm{0%,45%{transform:none}55%,75%{transform:scale(.8,.2)}65%,85%{transform:scale(.6,.4)}100%{transform:none}}
+@media(min-width:761px){.steps li{text-align:center}}@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps::before{left:60px;right:auto;top:20px;bottom:60px;border:0;border-left:6px dotted var(--yel)}.steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 20px;align-items:center}.steps svg{grid-row:span 2;width:120px}.steps b{margin:0;align-self:end}.steps span{align-self:start}}
+</style>
+<section id="safar"><div class="wave" style="--c:#075e66"></div><div class="w"><h2>Ek puri ki zindagi</h2>
+<ol class="steps">
+<li style="--i:0"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="88" fill="#d10f5c"/><use href="#puri" x="35" y="40" width="120" height="120"/><ellipse cx="96" cy="72" rx="20" ry="10" fill="#5b2a0b"/><g class="th"><path d="M100 72q-12-10-4-24l34-44 34 22-34 42q-14 14-30 4" fill="#a8683c"/><path d="M99 62q0-10 8-15l7 6q-4 12-12 14z" fill="#f3c9a5"/></g></svg><b>Phodo</b><span>Ek anguthe ka kaam. Zor zyada lagaya toh papdi ban jayegi.</span></li>
+<li style="--i:1"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="88" fill="#d10f5c"/><use href="#puri" x="35" y="48" width="120" height="120"/><ellipse cx="95" cy="82" rx="30" ry="14" fill="#5b2a0b"/><g class="al"><circle cx="82" cy="76" r="12" fill="#ffe08a"/><circle cx="106" cy="75" r="13" fill="#ffd25e"/><circle cx="94" cy="65" r="12" fill="#ffe9a8"/><circle cx="102" cy="60" r="4" fill="#5c9a1f"/><circle cx="82" cy="66" r="4" fill="#d10f5c"/></g></svg><b>Bharo</b><span>Aloo, matar, pyaaz. Jagah kam hai, armaan zyada.</span></li>
+<li style="--i:2"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="88" fill="#d10f5c"/><ellipse cx="95" cy="104" rx="58" ry="17" fill="#5b1a0b"/><g class="dk"><use href="#puri" x="60" y="54" width="70" height="70"/><ellipse cx="95" cy="66" rx="17" ry="7" fill="#8fc93a"/></g><path d="M37 104a58 17 0 0 0 116 0q14 46-18 70a88 88 0 0 1-80 0q-32-24-18-70" fill="#b5411f"/><path d="M38 108a58 17 0 0 0 114 0" fill="none" stroke="#8fc93a" stroke-width="7"/></svg><b>Dubao</b><span>Teekhe pani mein ek dubki. Paap nahi dhulte, naak khul jaati hai.</span></li>
+<li style="--i:3"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="88" fill="#ffc629"/><path d="M50 66q14-12 28 0M112 66q14-12 28 0" stroke="#3b0a1e" stroke-width="8" fill="none" stroke-linecap="round"/><g class="mu"><ellipse cx="95" cy="118" rx="36" ry="38" fill="#5b0a1e"/><path d="M68 136q27-18 54 0-8 20-27 20t-27-20" fill="#ff6d8d"/></g><use class="gp" href="#puri" x="69" y="88" width="52" height="52" style="transform-origin:95px 114px"/></svg><b>Gayab</b><span>Do second mein khatam. Agli puri already haath mein hai.</span></li>
+</ol></div></section>
+
+<style>
+#line{background:var(--yel);color:var(--ink);padding-bottom:0}
+#line::after{content:"";display:block;height:78px;margin-top:-34px;background:var(--ink)}
+#line .w{position:relative;z-index:1}
+#line p{font-size:20px;margin:12px 0 26px}
+#q{background:#fff;border-radius:26px;padding:20px 26px;min-height:128px;position:relative;margin-bottom:24px}
+#q::after{content:"";position:absolute;left:calc(var(--k)*20% + 10%);bottom:-25px;margin-left:-13px;border:13px solid transparent;border-top-color:#fff;transition:left .35s cubic-bezier(.3,1.5,.5,1)}
+#q b{display:block;font:400 clamp(26px,3.6vw,42px)/1.1 Modak,sans-serif;color:var(--pink);margin-bottom:6px}
+#q span{font-size:19px}
+.ppl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.ppl button{background:none;box-shadow:none;border-radius:20px;padding:0;min-height:0;display:block}
+.ppl button:hover{box-shadow:none;transform:none}.ppl :focus-visible{outline-color:var(--ink)}
+.ppl svg{max-width:190px;margin:auto;animation:bob 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.37s)}
+.ppl [aria-pressed=true] svg{animation:hopp .55s ease-in-out infinite alternate}@keyframes hopp{from{transform:scale(1.04,.96)}to{transform:translateY(-22px)}}
+.ppl svg{transform-origin:50% 100%}
+</style>
+<section id="line"><div class="wave" style="--c:var(--yel)"></div><div class="w"><h2>Line mein kaun khada hai?</h2>
+<p>Kisi pe bhi tap karo. Ek toh pakka aap ho.</p>
+<div id="q" aria-live="polite" style="--k:0"><b></b><span></span></div>
+<div class="ppl"></div></div></section>
+
+<style>
+#faq{background:var(--ink)}
+#faq h2{color:var(--yel);margin-bottom:30px}
+#faq details{border-top:3px solid var(--pink)}#faq details:last-child{border-bottom:3px solid var(--pink)}
+#faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font:400 clamp(25px,3.4vw,40px)/1.1 Modak,sans-serif}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary svg{width:46px;flex:none;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+#faq summary:hover svg{transform:rotate(60deg)}#faq [open] summary svg{transform:rotate(360deg) scale(1.25)}
+#faq p{margin:0 0 24px;font-size:20px;max-width:56ch}#faq [open] p{animation:slam .4s cubic-bezier(.3,1.6,.5,1);transform-origin:0 0}
+</style>
+<section id="faq"><div class="wave" style="--c:var(--ink)"></div><div class="w"><h2>Roz ke sawaal</h2>
+<details open><summary>Ek plate mein kitni puri?<svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg></summary><p>Chhe. Saatvi maangne ke liye muskurana padta hai.</p></details>
+<details><summary>Udhaar milega?<svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg></summary><p>Haan, kal. Aur kal bhi yahi jawab milega.</p></details>
+<details><summary>First date pe la sakte hain?<svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg></summary><p>Bilkul. Jo aapko poori puri muh mein thoonste dekh ke bhi ruk jaye, wahi sahi insaan hai.</p></details>
+<details><summary>Ghar pe bana lein toh?<svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg></summary><p>Koshish kar lo. Shaam ko yahin milte hain.</p></details>
+</div></section>
+
+<style>
+#kahan{padding-bottom:0;overflow-x:clip}
+#kahan p{font-size:20px;max-width:46ch}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 48px;margin:28px 0 32px}
+.info dt{font-weight:600}.info dd{margin:0;font:400 clamp(26px,3vw,36px)/1.1 Modak,sans-serif;color:var(--yel)}
+.road{position:relative;height:230px;margin-top:40px;background:linear-gradient(transparent 0 178px,var(--ink) 0)}
+.road svg{position:absolute;bottom:26px}
+#cart2{width:210px;left:0;will-change:transform}#cow{width:210px;right:7%}
+#tail{transform-origin:182px 62px;animation:tl .9s infinite alternate ease-in-out}@keyframes tl{to{transform:rotate(-28deg)}}
+#muh{animation:mu .5s infinite alternate}@keyframes mu{to{transform:translate(4px,3px)}}
+footer{background:var(--ink);padding-block:22px 30px}
+#cow{cursor:pointer;z-index:2}#cow.moo{animation:mooj .6s 2}@keyframes mooj{50%{transform:translateY(-46px) rotate(-7deg)}}
+#moo{position:absolute;right:7%;bottom:232px;background:#fff;color:var(--ink);font-weight:800;padding:9px 16px;border-radius:18px;scale:0;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}#moo.up{scale:1}
+@media(max-width:600px){#cart2{width:140px}#cow{width:140px;right:4%}}
+</style>
+<section id="kahan"><div class="wave" style="--c:var(--pink)"></div><div class="w"><h2>Thela kahan hai?</h2>
+<p>Bheed dikhe toh wahi hai. Bheed na dikhe toh gaay ke peeche dekho.</p>
+<dl class="info"><div><dt>Jagah</dt><dd>Address yahan aayega</dd></div><div><dt>Time</dt><dd>Timing yahan aayegi</dd></div></dl>
+<button data-pop="map">Raasta dikhao</button></div>
+<div class="road" aria-hidden="true"><span id="moo"></span>
+<svg id="cart2" viewBox="0 0 210 170"><path d="M30 40v60M180 40v60" stroke="#3b0a1e" stroke-width="6"/><path d="M14 40l14-28h154l14 28z" fill="#ffc629"/><path d="M52 40l8-28h30l-4 28zM124 40l-4-28h30l8 28z" fill="#fff"/><use href="#puri" x="50" y="64" width="34" height="34"/><use href="#puri" x="78" y="64" width="34" height="34"/><use href="#puri" x="64" y="44" width="34" height="34"/><path d="M130 98q-12-28 6-34h22q18 6 6 34z" fill="#b5411f"/><rect x="14" y="96" width="182" height="40" fill="#0fa3a3"/><g class="wh"><circle cx="56" cy="144" r="24" fill="#ffc629" stroke="#3b0a1e" stroke-width="6"/><path d="M56 120v48M32 144h48" stroke="#3b0a1e" stroke-width="5"/></g><g class="wh"><circle cx="154" cy="144" r="24" fill="#ffc629" stroke="#3b0a1e" stroke-width="6"/><path d="M154 120v48M130 144h48" stroke="#3b0a1e" stroke-width="5"/></g></svg>
+<svg id="cow" viewBox="0 0 210 170"><path d="M74 118v50M94 118v50M152 118v50M172 118v50" stroke="#e9dccb" stroke-width="13"/><g id="tail"><path d="M182 62q22 20 14 54" fill="none" stroke="#e9dccb" stroke-width="6"/><circle cx="196" cy="120" r="8" fill="#3b0a1e"/></g><rect x="60" y="48" width="126" height="80" rx="34" fill="#fff"/><path d="M112 50q30-6 36 18t-26 22-10-40M160 126q-22-26 6-30t20 8-26 22" fill="#5b2a17"/><path d="M30 28q-12-10-6-24M66 28q12-10 6-24" fill="none" stroke="#ffc629" stroke-width="7" stroke-linecap="round"/><path d="M22 40L2 34q2 20 22 18M74 40l20-6q-2 20-22 18" fill="#e9dccb"/><rect x="20" y="24" width="56" height="70" rx="24" fill="#fff"/><circle cx="36" cy="50" r="5" fill="#3b0a1e"/><circle cx="60" cy="50" r="5" fill="#3b0a1e"/><g id="muh"><rect x="16" y="70" width="64" height="32" rx="16" fill="#ffb3c4"/><circle cx="36" cy="82" r="4" fill="#a30846"/><circle cx="60" cy="82" r="4" fill="#a30846"/><path d="M36 93q12 7 24 0" stroke="#a30846" stroke-width="4" fill="none"/></g></svg>
+</div></section>
+<footer><div class="w">Sham Bhai Pani Puri. Haath dho ke aana, plate chaat ke jaana.</div></footer>
+<style>
+dialog{border:6px solid var(--ink);border-radius:30px;background:var(--yel);color:var(--ink);padding:26px clamp(18px,5vw,34px) 30px;width:min(520px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto}
+dialog[open]{animation:pop .55s cubic-bezier(.3,1.7,.5,1)}
+dialog::backdrop{background:rgb(59 10 30/.72)}
+dialog h2{font-size:clamp(32px,7vw,46px);padding-right:52px}
+dialog p{margin:12px 0}dialog button{background:var(--pink);color:#fff}dialog :focus-visible{outline-color:var(--ink)}
+dialog .x{position:absolute;right:16px;top:16px;width:46px;min-height:46px;padding:0;font-size:24px;z-index:1}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 46px 34px 46px;gap:8px;align-items:center;padding:9px 0;border-bottom:3px dotted var(--ink);font-weight:800;font-size:19px}
+.row button{width:46px;min-height:46px;padding:0;font-size:24px}.row output{text-align:center;font-size:22px}
+.tot{display:flex;justify-content:space-between;font:400 32px/1.2 Modak,sans-serif;margin:18px 0}
+dialog small{display:block;font-size:15px;margin-top:16px}
+.ctr{text-align:center}.ctr h2{padding:0 44px}.bnc{width:110px;margin:22px auto 10px;animation:bn .5s infinite alternate cubic-bezier(.3,0,.6,1)}@keyframes bn{from{transform:scale(1.15,.85)}to{transform:translateY(-34px) rotate(24deg)}}
+#rt{stroke-dasharray:1;animation:dr 2.4s ease-in-out}@keyframes dr{from{stroke-dashoffset:1}}
+#pin{animation:bob .6s infinite alternate}
+dialog svg[role=img]{border-radius:18px;overflow:hidden}
+</style>
+<dialog id="pop" aria-labelledby="pt"><button class="x" id="px" aria-label="Band karo">✕</button><div id="pb"></div></dialog>
+
+<script>
+{
+// Bhaiya ki photo: file ka naam ya data: URI yahan daalo
+const BHAIYA_PHOTO = "";
+
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(BHAIYA_PHOTO){$('photo').setAttribute('href',BHAIYA_PHOTO);$('slot').remove()}
+
+$('awn').innerHTML=[...Array(8)].map((_,i)=>{const x=36+i*52.5,c=i%2?'#fff':'#ffc629';return `<path d="M${x+6} 14h52.5l0 46h-52.5z" fill="${c}"/><path d="M${x+6} 59h52.5a26.25 24 0 0 1-52.5 0" fill="${c}"/>`}).join('');
+$('bulbs').innerHTML=[0,1,2,4,5,6].map(i=>`<circle class="bulb" cx="${94+i*52}" cy="${94+(i%2)*5}" r="7" fill="#ffd76a"/>`).join('');
+$('pile').innerHTML=[[108,270],[140,270],[172,270],[124,244],[156,244],[140,219]].map(p=>`<use href="#puri" x="${p[0]-21}" y="${p[1]-21}" width="42" height="42"/>`).join('');
+$('wheels').innerHTML=[130,362].map(x=>`<circle cx="${x}" cy="424" r="42" fill="#ffc629" stroke="#3b0a1e" stroke-width="9"/><path d="M${x} 384v80M${x-40} 424h80M${x-28} 396l56 56M${x+28} 396l-56 56" stroke="#3b0a1e" stroke-width="5"/><circle cx="${x}" cy="424" r="10" fill="#d10f5c"/>`).join('');
+
+// Puri khilao
+const lines=['Bas ek hi khaunga, pakka.','Achha, ek aur. Taste check.','Yeh waali count nahi hoti.','Bhaiya, thoda aur teekha!','Aankh mein kuch chala gaya hai.','Plate khatam? Itni jaldi?','Ab bas sookhi puri de do.','Dinner cancel. Yahi dinner hai.','Mummy ko mat batana.','Bhaiya, EMI pe milegi?','Kal se gym. Kal pakka.'];
+$('ttl').innerHTML=(k=>'Sham Bhai Pani Puri'.split(' ').map(w=>`<span aria-hidden="true">${[...w].map(c=>`<i style="--i:${k++}">${c}</i>`).join('')}</span>`).join(' '))(0);
+const again=(e,c)=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)};
+// Puri ya pani ke chheente
+const burst=(x,y,k,kind,pow=1)=>{if(calm)return;for(let i=0;i<k;i++){const d=document.createElement('div'),z=kind==='puri'?22+Math.random()*30:6+Math.random()*9;d.className='bit';d.style.cssText=`width:${z}px;height:${z}px;`+(kind==='puri'?'':'border-radius:50%;background:#8fc93a');if(kind==='puri')d.innerHTML='<svg viewBox="-25 -25 50 50"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg>';($('pop').open?$('pop'):document.body).append(d);
+ const a=-Math.PI*(.1+.8*Math.random()),v=(180+Math.random()*340)*pow,T=1.5,g=1100*pow,fr=[];for(let q=0;q<=12;q++){const t=q/12*T;fr.push({transform:`translate(${x+Math.cos(a)*v*t-z/2}px,${y+Math.sin(a)*v*1.5*t+g*t*t/2-z/2}px) rotate(${t*500*(i%2?1:-1)}deg)`,opacity:q>10?0:1})}
+ d.animate(fr,T*1000).onfinish=()=>d.remove()}};
+const at=(x,y)=>{const m=$('eater').getScreenCTM();return[m.a*x+m.e,m.d*y+m.f]};
+const mid=e=>{const b=e.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
+let n=0,busy=false,queue=0;
+const E=$('eater'),fly=$('fly');
+const say=()=>{$('n').textContent=n;$('say').textContent=lines[n<lines.length?n:4+n%7];$('left').textContent=n?(n<6?`Plate mein ${6-n} aur.`:n===6?'Ek plate saaf. Shabaash.':'Ab bhaiya ne ginna chhod diya.'):'Ginti bhaiya ke paas hai.';$('belly').style.transform=`scaleX(${1+Math.min(n,12)*.028})`};
+const eat=()=>{n++;say();again($('say'),'new');again($('n'),'new');burst(...at(546,280),9,'pani',.5);if(n%6===0){burst(...at(546,240),34,'puri',1.25);again(E,'full');setTimeout(()=>open('plate'),calm?0:1700)}E.classList.remove('open');E.classList.add('chew');setTimeout(()=>{E.classList.remove('chew');busy=false;if(queue){queue--;toss()}},calm?200:1150)};
+const toss=()=>{
+ if(busy){queue=Math.min(queue+1,3);return}
+ busy=true;if(calm)return eat();again($('pile'),'hit');let wet=false;
+ const s=performance.now();fly.setAttribute('visibility','visible');$('wet').setAttribute('visibility','hidden');
+ const f=now=>{
+  const t=(now-s)/1500;let x,y,k=1;
+  if(t<.38){const u=t/.38;x=140+215*u;y=212-130*Math.sin(Math.PI*u)+8*u}
+  else if(t<.58){const u=(t-.38)/.2;x=355;y=220+18*Math.sin(Math.PI*u);if(u>.5&&!wet){wet=true;$('wet').setAttribute('visibility','visible');burst(...at(355,226),16,'pani',.7);again($('cart'),'hit')}E.classList.add('open')}
+  else{const u=Math.min((t-.58)/.42,1);x=355+191*u;y=220+52*u-130*Math.sin(Math.PI*u);k=1-.35*u}
+  fly.setAttribute('transform',`translate(${x} ${y}) rotate(${t<.38?t*900:0}) scale(${k})`);
+  if(t<1)requestAnimationFrame(f);else{fly.setAttribute('visibility','hidden');$('wet').setAttribute('visibility','hidden');eat()}
+ };requestAnimationFrame(f)};
+$('feed').addEventListener('click',toss);
+
+// Teekha meter
+const L=[
+ ['Meetha pani','Bachchon wala. Sharm ki baat nahi hai, bas dheere bolna.','#c98350','M116 226q34 26 68 0z',0],
+ ['Thoda teekha','Office ke lunch break ke liye safe. Naak sookhi rahegi.','#cf7d4a','M120 230q30 10 60 0',0],
+ ['Theek-thaak teekha','Naak behna shuru. Rumaal saath laaye ho na?','#dd6a3c','M118 236q16-14 32 0t32 0',1],
+ ['Bhaiya wala thoda','Kaan se dhuaan, aankh se aansu, muh se "ek aur".','#e84a2a','M120 222h60v26h-60z',2],
+ ['Hey Bhagwan','Poore khandaan ke naam yaad aa jayenge. Paani mat maangna, wahi toh pee rahe ho.','#ff2414','M108 218h84q0 50-42 50t-42-50z',3]];
+$('flames').innerHTML=[[20,150,1],[70,90,1.2],[150,60,1.5],[230,90,1.2],[280,150,1],[-10,230,.9],[310,230,.9]].map(([x,y,k],i)=>`<g transform="translate(${x} ${y+70}) scale(${k})"><g class="fl" style="animation-delay:${-i*.13}s"><path d="M-34 0q-14-46 14-70 0 20 12 24 4-34 20-50 2 36 18 52t4 44z" fill="#ff5a1f"/><path d="M-16 0q-8-26 10-40 14 12 20 22t0 18z" fill="#ffc629"/></g></g>`).join('');
+const heat=()=>{const v=+$('t').value,l=L[v];$('flames').classList.toggle('on',v>3);$('teekha').classList.toggle('fire',v>3);$('lv').textContent=l[0];$('lt').textContent=l[1];$('t').setAttribute('aria-valuetext',l[0]);$('skin').setAttribute('fill',l[2]);$('mth').setAttribute('d',l[3]);$('mth').setAttribute('fill',v===1||v===2?'none':'#5b0a1e');
+ $('eyes').innerHTML=[104,196].map((x,i)=>v===3?`<path d="M${x-18} ${i?150:134}l${36} ${i?-16:16}M${x-18} ${i?150:166}l36 ${i?16:-16}" stroke="#1d0510" stroke-width="8" stroke-linecap="round"/>`:`<circle cx="${x}" cy="148" r="${[17,17,20,0,30][v]}" fill="#fff"/><circle cx="${x}" cy="148" r="${[9,9,8,0,5][v]}" fill="#1d0510"/>`).join('');
+ $('tears').classList.toggle('on',v>1);$('smoke').classList.toggle('on',v>2);$('tface').classList.toggle('shake',v>3)};
+$('t').addEventListener('input',()=>{heat();again($('lv'),'new');if(+$('t').value>3)burst(...mid($('tface')),24,'puri',1.1)});
+
+const P='<svg viewBox="-25 -25 50 50" aria-hidden="true"><use href="#puri" x="-25" y="-25" width="50" height="50"/></svg>';
+const M=[['Pani puri','₹20','6 puri, 6 baar "bas yeh last hai"'],['Dahi puri','₹40','Un logon ke liye jo shaanti chahte hain'],['Masala puri','₹30','Aloo, matar, pyaaz aur bhaiya ka mood'],['Extra teekha pani','₹0','Paise nahi lagte, himmat lagti hai']];
+$('ml').innerHTML=M.map((m,i)=>`<li style="--d:${i*.12}s"><b>${m[0]}</b><span class="r">${m[1]}</span><small>${m[2]}</small>${P}</li>`).join('');
+
+// Pop-ups
+let Q=[1,0,0,0];
+const views={
+ order:()=>`<h2 id="pt">Kya khaoge?</h2>${M.map((m,i)=>`<div class="row"><span>${m[0]}</span><button data-q="${i},-1" aria-label="${m[0]} kam karo">−</button><output>${Q[i]}</output><button data-q="${i},1" aria-label="${m[0]} badhao">+</button></div>`).join('')}<div class="tot"><span>Total</span><span id="sum"></span></div><button data-pop="done">Bhaiya ko awaaz do</button><small>Yeh mazaak wala order hai, rate bhi sample. Asli puri thele pe milegi.</small>`,
+ done:()=>`<div class="ctr"><h2 id="pt">${Q.some(q=>q)?'Bhaiya ne sun liya!':'Khaali haath?'}</h2><div class="bnc">${P}</div><p>${Q.some(q=>q)?'Bola "do minute". Matlab bees. Tab tak line mein khade raho aur dusron ki plate mat ghooro.':'Kuch toh lo. Bhaiya ko bura lag jayega.'}</p><button data-pop="${Q.some(q=>q)?'map':'order'}">${Q.some(q=>q)?'Thele tak chalo':'Achha, order karta hoon'}</button></div>`,
+ map:()=>`<h2 id="pt">Seedha naak ke saamne</h2><p>Khushboo aaye toh sahi ja rahe ho. Gaay mile toh side se niklo.</p><svg viewBox="0 0 460 270" role="img" aria-label="Mazaakiya naksha"><path d="M0 0h460v270H0z" fill="#8fc93a"/><path d="M50 290V180H230V80H480M230 180V290M0 80H230" fill="none" stroke="#fff" stroke-width="40"/><path id="rt" pathLength="1" d="M50 250V180H230V80H360" fill="none" stroke="#d10f5c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="250" r="13" fill="#3b0a1e"/><g font-family="Mukta,sans-serif" font-weight="800" font-size="19" fill="#3b0a1e"><text x="76" y="256">Aap</text><text x="70" y="146">Gaay (hategi nahi)</text><text x="262" y="196">Gym (ignore karo)</text><text x="312" y="140">Sham Bhai</text></g><g id="pin"><path d="M330 34h64l10 18h-84z" fill="#ffc629" stroke="#3b0a1e" stroke-width="4"/><path d="M326 72h72v24h-72z" fill="#0fa3a3" stroke="#3b0a1e" stroke-width="4"/><use href="#puri" x="346" y="48" width="30" height="30"/></g></svg><small>Naksha mazaak hai. Asli address yahan aayega.</small>`,
+ plate:()=>`<div class="ctr"><h2 id="pt">Ek plate saaf!</h2><div class="bnc">${P}</div><p>${n} puri andar. Pet bola bas, dil bola ek plate aur.</p><button data-pop="more">Dil ki suno</button></div>`};
+const total=()=>{const e=$('sum');if(e)e.textContent='₹'+Q.reduce((a,q,i)=>a+q*+M[i][1].slice(1),0)};
+function open(v){const D=$('pop');$('pb').innerHTML=views[v]();total();if(D.open){D.scrollTop=0;if(!calm)$('pb').animate([{transform:'scale(.7) rotate(-4deg)'},{transform:'scale(1.05)'},{transform:'none'}],380)}else D.showModal();if(v==='done'&&Q.some(q=>q))burst(innerWidth/2,innerHeight/2,26,'puri')}
+$('px').addEventListener('click',()=>$('pop').close());
+$('pop').addEventListener('click',e=>{if(e.target===$('pop')){const b=$('pop').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('pop').close()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.q){const[i,d]=b.dataset.q.split(',').map(Number);Q[i]=Math.max(0,Math.min(20,Q[i]+d));const o=b.parentNode.querySelector('output');o.textContent=Q[i];again(o,'new');total();return}
+ if(b.id!=='px')burst(...mid(b),12,b.id==='feed'?'pani':'puri',.7);
+ if(b.dataset.pop==='more'){$('pop').close();$('feed').scrollIntoView({block:'center'});toss()}else if(b.dataset.pop)open(b.dataset.pop)});
+
+// Gaay
+const moos=['Mooo. Nahi hatungi.','Pehle ek puri do.','Yeh road meri hai.'];let mi=0,mt;
+$('cow').addEventListener('click',()=>{$('moo').textContent=moos[mi++%3];$('moo').classList.add('up');again($('cow'),'moo');clearTimeout(mt);mt=setTimeout(()=>$('moo').classList.remove('up'),2400)});
+
+// Screen pe aate hi animation
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}));
+document.querySelectorAll('#niyam li,#menu li,section button:not(#feed)').forEach(e=>seen.observe(e));
+
+// Scroll se thela chalta hai, gaay nahi hatti
+const road=document.querySelector('.road'),wh=document.querySelectorAll('.wh');
+const roll=()=>{const r=road.getBoundingClientRect(),p=calm?1:Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+70))),max=$('cow').getBoundingClientRect().left-$('cart2').clientWidth-14,c=$('cart2').clientWidth,x=-c+(max+c)*p;$('cart2').style.transform=`translateX(${x}px)`;wh.forEach((w,i)=>w.setAttribute('transform',`rotate(${x*2} ${i?154:56} 144)`))};
+addEventListener('scroll',roll,{passive:true});addEventListener('resize',roll);
+
+const start=d=>{if(d){n=d.n|0;Q=d.Q||Q;$('t').value=d.t??1}say();heat();roll();if(!n&&!calm)setTimeout(toss,2000)};
+start();
+}
+</script><script>
+{
+// Line mein khade log
+const ppl=[
+ ['Ginti Master','"Bhaiya, yeh paanchvi thi. Chhathi abhi baaki hai. Main likh raha hoon."','#0fa3a3','#b87343','<path d="M36 74q-4-46 44-46t44 46q-14-20-44-20t-44 20" fill="#3b0a1e"/><g fill="none" stroke="#3b0a1e" stroke-width="5"><circle cx="62" cy="86" r="14"/><circle cx="98" cy="86" r="14"/><path d="M76 86h8"/></g>','<rect x="96" y="176" width="40" height="50" rx="4" fill="#fff" transform="rotate(8 116 200)"/><path d="M106 190v22M113 191v22M120 192v22M127 193v22M102 212l30-18" stroke="#d10f5c" stroke-width="4"/>'],
+ ['Reel Wali','"Ruko ruko, khana mat! Angle theek nahi aaya. Bhaiya, ek baar phir se dena."','#d10f5c','#c98350','<path d="M30 130q-10-104 50-104t50 104l-18-4q4-50-14-70-30 22-50 16-4 30 0 54z" fill="#3b0a1e"/>','<rect x="100" y="150" width="32" height="54" rx="6" fill="#3b0a1e"/><circle cx="110" cy="160" r="5" fill="#8fc93a"/>'],
+ ['Diet Wala','"Main toh bas dekhne aaya tha." Yeh unki teesri plate hai.','#8fc93a','#8f5630','<path d="M36 70q0-42 44-42t44 42z" fill="#3b0a1e"/><path d="M35 62h90v12h-90z" fill="#fff"/>','<path d="M76 212h70l-10 16H86zM80 226h62l-8 12H88z" fill="#fff" stroke="#3b0a1e" stroke-width="3"/><use href="#puri" x="78" y="186" width="30" height="30"/><use href="#puri" x="112" y="186" width="30" height="30"/><use href="#puri" x="95" y="164" width="30" height="30"/>'],
+ ['Sookhi Specialist','"Pani wali rehne do. Woh jo last mein free wali milti hai, wahi chaar de do."','#075e66','#d79a68','<path d="M34 84q-8-58 46-58t46 58q-10-26-46-30-36 4-46 30" fill="#d9d2d6"/><path d="M52 114q28-20 56 0-28 8-56 0" fill="#d9d2d6"/>','<path d="M48 200h64l-12 20H60z" fill="#fff"/><use href="#puri" x="64" y="172" width="32" height="32"/>'],
+ ['Chillar Champion','"Paanch sau ka chhutta hai?" Bhaiya ne aasmaan ki taraf dekha.','#fff','#b87343','<path d="M38 72q2-50 46-46 40 4 40 46l-20-18-14 12-16-14-14 14z" fill="#5b2a17"/>','<rect x="84" y="172" width="54" height="30" rx="3" fill="#8fc93a" stroke="#0f4a2c" stroke-width="4" transform="rotate(-12 110 186)"/><circle cx="111" cy="187" r="7" fill="#0f4a2c"/>']];
+const box=document.querySelector('.ppl'),q=document.getElementById('q'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+box.innerHTML=ppl.map((p,i)=>`<button style="--i:${i}" aria-label="${p[0]}"><svg viewBox="0 0 160 280" aria-hidden="true"><path d="M50 240v34M110 240v34" stroke="#3b0a1e" stroke-width="20"/><path d="M22 256q-8-116 58-116t58 116z" fill="${p[2]}"/><path d="M66 124h28v24q-14 10-28 0z" fill="${p[3]}"/><ellipse cx="80" cy="86" rx="45" ry="50" fill="${p[3]}"/><circle cx="62" cy="86" r="6" fill="#1d0510"/><circle cx="98" cy="86" r="6" fill="#1d0510"/>${i===3?'':'<path d="M66 112q14 12 28 0" fill="none" stroke="#5b0a1e" stroke-width="5" stroke-linecap="round"/>'}${p[4]}${p[5]}</svg></button>`).join('');
+const pick=i=>{q.style.setProperty('--k',i);q.children[0].textContent=ppl[i][0];q.children[1].textContent=ppl[i][1];[...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+[...box.children].forEach((b,i)=>b.addEventListener('click',()=>{pick(i);if(!still)q.animate([{transform:'scale(.92) rotate(-1.5deg)'},{transform:'scale(1.03)'},{transform:'none'}],320)}));
+pick(0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}));
+document.querySelectorAll('.steps li').forEach(e=>io.observe(e));
+}
+</script>
+</body></html>
